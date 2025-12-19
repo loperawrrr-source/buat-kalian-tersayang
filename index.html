@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hi, Teman Kelas 🌷</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #fde2e4;
+      --bg2: #e2ece9;
+      --card: rgba(255,255,255,0.7);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Quicksand', 'Times New Roman', Times, serif
+      background: linear-gradient(120deg, var(--bg1), var(--bg2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: #ffc8dd;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.6;
+      animation: float 12s ease-in-out infinite;
+    }
+
+    .blob.two {
+      background: #cdb4db;
+      top: 60%;
+      left: 60%;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0,0); }
+      50% { transform: translate(40px,-60px); }
+      100% { transform: translate(0,0); }
+    }
+
+    .card {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 40px 32px;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .page {
+      transform: scale(0.95);
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      color: #6d6875;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #4a4a4a;
+      margin-bottom: 28px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffafcc, #bde0fe);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.75rem;
+      color: #777;
+    }
+
+    /* custom cursor */
+    .cursor {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffafcc;
+      position: fixed;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 999;
+    }
+
+    .trail {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #bde0fe;
+      position: fixed;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 998;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor"></div>
+  <div class="trail"></div>
+  <div class="blob"></div>
+  <div class="blob two"></div>
+
+  <div class="card page active" id="page1">
+    <h1>Hai Kamu 🌸</h1>
+    <p>
+      Website kecil ini isinya nggak jelas 🤏<br />
+      kalau lucu bilangin yaa 😆✨<br />
+      Santai aja, nggak ada tugas kok~
+    </p>
+    <button onclick="nextPage()">Lanjut dikit ➜ 😎</button>
+    <footer>dibuat sambil senyum monyet ♡</footer>
+  </div>
+
+  <div class="card page" id="page2">
+    <h1>Surpriseee 🎉</h1>
+    <p>
+      Selamat!! 🎊<br /><br />
+      Kamu dapet:
+      <br />😎 +10 cool monkey point
+      <br />✨ +1 good day vibes
+      <br />🌸 reminder, pokoknya kita harus kompak terus yaa
+      <br /><br />
+      ayo nyet, senyum yang maniss 😁
+    </p>
+    <button onclick="prevPage()">⬅ tinggal klik</button>
+    <footer>aku tunggu ratenya 💌</footer>
+  </div>
+
+  <audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-soft-click-tone-1113.mp3" preload="auto"></audio>
+
+  <script>
+    // cursor animation
+    const cursor = document.querySelector('.cursor');
+    const trail = document.querySelector('.trail');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+
+      setTimeout(() => {
+        trail.style.left = e.clientX + 'px';
+        trail.style.top = e.clientY + 'px';
+      }, 80);
+    });
+
+    // emoji click effect
+    document.addEventListener('click', (e) => {
+      const emoji = document.createElement('div');
+      emoji.textContent = ['😎','✨','💫','🌸','🫧'][Math.floor(Math.random()*5)];
+      emoji.style.position = 'fixed';
+      emoji.style.left = e.clientX + 'px';
+      emoji.style.top = e.clientY + 'px';
+      emoji.style.fontSize = '20px';
+      emoji.style.pointerEvents = 'none';
+      document.body.appendChild(emoji);
+
+      emoji.animate([
+        { transform: 'translateY(0)', opacity: 1 },
+        { transform: 'translateY(-40px)', opacity: 0 }
+      ], { duration: 600, easing: 'ease-out' });
+
+      setTimeout(() => emoji.remove(), 600);
+    });
+
+    function playSound() {
+      const sound = document.getElementById('clickSound');
+      sound.currentTime = 0;
+      sound.play();
+    }
+
+    function nextPage() {
+      document.getElementById('page1').classList.remove('active');
+      document.getElementById('page2').classList.add('active');
+      playSound();
+    }
+
+    function prevPage() {
+      document.getElementById('page2').classList.remove('active');
+      document.getElementById('page1').classList.add('active');
+      playSound();
+    }
+  </script>
+</body>
+</html>
